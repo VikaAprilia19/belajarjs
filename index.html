@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sistem Pencarian Lowongan Kerja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Login Sistem Lowongan Kerja</h1>
+    <form id="loginForm">
+      <label>Username</label>
+      <input type="text" id="username" required>
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <label>Pilih Peran:</label>
+      <select id="role">
+        <option value="user">Pelamar Kerja</option>
+        <option value="hrd">HRD / Admin</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+    <p id="errorMsg"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pelamar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="navbar">
+    <h2>Dashboard Pelamar</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="content">
+    <h3>Daftar Lowongan Tersedia</h3>
+    <div id="jobList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel HRD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="navbar">
+    <h2>Panel HRD</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="content">
+    <h3>Tambah Lowongan Baru</h3>
+    <form id="jobForm">
+      <label>Nama Pekerjaan:</label>
+      <input type="text" id="jobTitle" required>
+      <label>Perusahaan:</label>
+      <input type="text" id="company" required>
+      <label>Deskripsi:</label>
+      <textarea id="description" required></textarea>
+      <button type="submit">Tambah Lowongan</button>
+    </form>
+
+    <h3>Daftar Lowongan Tersimpan</h3>
+    <div id="jobList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
