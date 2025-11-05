@@ -3,84 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | Sistem Pencarian Lowongan Kerja</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Penerapan Callback Function</title>
+
+  <style>
+    /* GAYA LANGSUNG DI SINI */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #0078ff;
+    }
+
+    .card {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #0078ff;
+      box-shadow: 0 0 5px rgba(0, 120, 255, 0.4);
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #0078ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+
+    pre {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: left;
+      height: 180px;
+      overflow-y: auto;
+      font-size: 14px;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
 </head>
+
 <body>
   <div class="container">
-    <h1>Login Sistem Lowongan Kerja</h1>
-    <form id="loginForm">
-      <label>Username</label>
-      <input type="text" id="username" required>
-      <label>Password</label>
-      <input type="password" id="password" required>
-      <label>Pilih Peran:</label>
-      <select id="role">
-        <option value="user">Pelamar Kerja</option>
-        <option value="hrd">HRD / Admin</option>
-      </select>
-      <button type="submit">Login</button>
-    </form>
-    <p id="errorMsg"></p>
+    <h2>🔐 Penerapan Callback Function</h2>
+
+    <div class="card">
+      <label for="username">Masukkan Username:</label>
+      <input type="text" id="username" placeholder="admin">
+      <button onclick="mulaiProses()">Login</button>
+    </div>
+
+    <pre id="output"></pre>
   </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+  <script>
+    const output = document.getElementById("output");
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Pelamar</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="navbar">
-    <h2>Dashboard Pelamar</h2>
-    <button onclick="logout()">Logout</button>
-  </div>
+    // PROSES 1: Verifikasi username
+    function login(username, callback) {
+      output.textContent += "Memeriksa identitas...\n";
+      if (username === "admin") {
+        output.textContent += "✅ Login berhasil sebagai admin!\n";
+        callback(true);
+      } else {
+        output.textContent += "❌ Login gagal! Username salah.\n";
+        callback(false);
+      }
+    }
 
-  <div class="content">
-    <h3>Daftar Lowongan Tersedia</h3>
-    <div id="jobList"></div>
-  </div>
+    // PROSES 2: Buat key jika login benar
+    function generateKey(isValid, callback) {
+      if (!isValid) {
+        output.textContent += "🚫 Tidak bisa membuat key karena login gagal.\n";
+        return;
+      }
+      const key = "KEY-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      output.textContent += "🔑 Key berhasil dibuat: " + key + "\n";
+      callback(key);
+    }
 
-  <script src="script.js"></script>
-</body>
-</html>
+    // PROSES 3: Menampilkan laporan penghasilan
+    function laporan(key) {
+      output.textContent += "📊 Menampilkan laporan untuk key: " + key + "\n";
+      const penghasilan = "Rp 12.500.000";
+      output.textContent += "💰 Penghasilan Admin bulan ini: " + penghasilan + "\n";
+    }
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel HRD</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="navbar">
-    <h2>Panel HRD</h2>
-    <button onclick="logout()">Logout</button>
-  </div>
+    // Jalankan proses callback berantai
+    function mulaiProses() {
+      output.textContent = ""; // reset tampilan
+      const username = document.getElementById("username").value.trim();
 
-  <div class="content">
-    <h3>Tambah Lowongan Baru</h3>
-    <form id="jobForm">
-      <label>Nama Pekerjaan:</label>
-      <input type="text" id="jobTitle" required>
-      <label>Perusahaan:</label>
-      <input type="text" id="company" required>
-      <label>Deskripsi:</label>
-      <textarea id="description" required></textarea>
-      <button type="submit">Tambah Lowongan</button>
-    </form>
-
-    <h3>Daftar Lowongan Tersimpan</h3>
-    <div id="jobList"></div>
-  </div>
-
-  <script src="script.js"></script>
+      login(username, function(status) {
+        generateKey(status, function(key) {
+          laporan(key);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
